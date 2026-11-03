@@ -76,7 +76,7 @@ The document below explains how to set up the Eduroam wifi network on different 
   	<b style="color: purple;">Eduroam Wi-Fi Setup</b>
   </summary>
   <div>
-   {% capture p5 %} {% include_relative WLAN/README.md %} {% endcapture %} {{ p5 | markdownify }}
+   {% capture p3 %} {% include_relative WLAN/README.md %} {% endcapture %} {{ p3 | markdownify }}
   </div>
 </details>
 
