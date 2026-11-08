@@ -1,11 +1,10 @@
-
-<h1 id="uni-wifi-setup">Uni Wifi Setup</h1>
+# Uni Wifi Setup
 
 ## MacOS
 
 On MacOS (11+) the setup process is quite straightforward:
 
-- Download the [eduroam Configuration file](https://raw.githubusercontent.com/leolion3/University_Stuff/master/WLAN/data/eduroam-OS_X-Universitat_Bremen-eduroam_@uni-bremen.de.mobileconfig)
+- Download the [eduroam Configuration file](https://raw.githubusercontent.com/leolion3/University_Stuff/master/docs/WLAN/data/eduroam-OS_X-Universitat_Bremen-eduroam_@uni-bremen.de.mobileconfig)
 - Double click the file to install the wifi profile. 
 	- It will prompt you for your username and password, enter the full email address as the username and your WiFi password (NOT your university password!).
 - If prompted for setting up the anonymity setting, set the anonymous username to `private-ca@uni-bremen.de` 
@@ -69,7 +68,7 @@ On MacOS (11+) the setup process is quite straightforward:
 
 ### Install eduroam Certificate
 
-- Download the [eduroam certificate](https://raw.githubusercontent.com/leolion3/University_Stuff/master/WLAN/data/ub-private-eduroam-ca.pem).
+- Download the [eduroam certificate](https://raw.githubusercontent.com/leolion3/University_Stuff/master/docs/WLAN/data/ub-private-eduroam-ca.pem).
 - Go to `Settings` and search for `CA Certificate` (Or anything like it)
 - Click on `Wi-Fi certificate` and select the downloaded file.
 
@@ -97,7 +96,7 @@ On MacOS (11+) the setup process is quite straightforward:
 
 ## Manual Config
 
-Get the [eduroam certificate here](https://raw.githubusercontent.com/leolion3/University_Stuff/master/WLAN/data/ub-private-eduroam-ca.pem)
+Get the [eduroam certificate here](https://raw.githubusercontent.com/leolion3/University_Stuff/master/docs/WLAN/data/ub-private-eduroam-ca.pem)
 
 ### Netctl profile
 
@@ -139,5 +138,3 @@ network={
         phase2="auth=MSCHAPV2"
 }
 ```
-
-<a href="#uni-wifi-setup">Back to top</a>

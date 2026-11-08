@@ -1,0 +1,47 @@
+site_name: University Stuff — Leonard Haddad
+site_url: https://uni.leolion.tk
+repo_url: https://github.com/leolion3/University_Stuff
+repo_name: leolion3/University_Stuff
+
+# Standard MkDocs directory layout (reads from ./docs, builds to ./site)
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: readthedocs
+  highlightjs: true
+  hljs_languages:
+    - python
+    - java
+    - bash
+    - powershell
+    - latex
+  include_homepage_in_sidebar: true
+  prev_next_buttons_location: bottom
+  navigation_depth: 4
+
+nav:
+  - Home: index.md
+  - Technical Guides:
+      - Eduroam Wi-Fi: WLAN/README.md
+      - WTF is Git?: PraktischeInformatik/git/README.md
+  - Medieninformatik:
+      - MI 1 (WiSe 21/22): Medieninformatik/Medieninformatik1/WiSe2122/slides.md
+      - MI 1 (WiSe 20/21): Medieninformatik/Medieninformatik1/WiSe2021/slides.md
+      - MI 1 (WiSe 19/20): Medieninformatik/Medieninformatik1/WiSe1920/slides.md
+      - MI 2 (SoSe 21): Medieninformatik/Medieninformatik2/SoSe2021/slides.md
+  - Freetime & Scripts: freetime/index.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 4
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["docs"]
+      check_paths: false

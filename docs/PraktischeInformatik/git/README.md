@@ -1,4 +1,4 @@
-<h1>Git</h1>
+# Git
 
 ## Wtf ist git?
 
