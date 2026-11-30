@@ -30,8 +30,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install MkDocs and extensions
-        run: pip install mkdocs pymdown-extensions
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
