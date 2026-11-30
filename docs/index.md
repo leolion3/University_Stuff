@@ -1,135 +1,190 @@
-# Welcome to my Website!
-
-If you need help with your courses and exams, or are just looking for some fun things for your free time, you have come to the right place! For more cool stuff, check out my [main website](https://leolion.tk).
-
-!!! info "Software Development Services"
-    **Did you know?** I offer Java and Python software development. For price inquiries, see the [Contact](#contact) section.
-
-## What can you find here?
-
-If you study computer science or something similar, you will find helpful examples and sample solutions to various fields of study accumulated during my studies at the **University of Bremen**, alongside technical guides and automation scripts.
-
-## Who am I?
-
-My name is **Leonard Haddad**. I am an Israeli-German Computer Science graduate from the University of Bremen. On this website you can find resources I created to help others with their courses, along with projects from my free time.
-
+---
+title: University Stuff — Leonard Haddad
+description: University of Bremen computer science notes, Medieninformatik slides, technical guides, RoboCup & AI theses, and scripts by Leonard Haddad.
+hide:
+  - navigation
+  - toc
 ---
 
-## Freebies & Technical Setup
+<div class="u-hero-split">
+  <div class="u-hero-copy">
+    <span class="u-eyebrow">University of Bremen · FB3 Computer Science</span>
+    <h1>University Stuff</h1>
+    <p class="u-lead">Course notes, annotated <strong>Medieninformatik</strong> slides, algorithm implementations, campus guides, and theses — built to help Uni Bremen CS students hit the ground running.</p>
+    <div class="u-actions">
+      <a class="u-btn u-btn-primary" href="campus-setup/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+        First-Semester Setup
+      </a>
+      <a class="u-btn u-btn-ghost" href="Medieninformatik/Medieninformatik1/WiSe2122/slides/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Browse Slides
+      </a>
+      <a class="u-btn u-btn-ghost" href="praktische-informatik/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        PI 1 &amp; PI 2
+      </a>
+    </div>
+  </div>
 
-* **Microsoft Azure & Windows Licenses:** Verify your student status on the [Azure Student Verification page](https://signup.azure.com/studentverification?offerType=1) and access your free software via the [Azure Education Blade](https://portal.azure.com/#view/Microsoft_Azure_Education/EducationMenuBlade/~/software).
-* **WLAN Uni-Bremen (Eduroam):** Full manual setup guide without 3rd-party tools in [Technical Guides → Eduroam Wi-Fi](WLAN/README.md).
-* **Just WTF is Git?:** Oversimplified guide to Git in [Technical Guides → WTF is Git?](PraktischeInformatik/git/README.md).
+  <div class="u-window" aria-hidden="true">
+    <div class="u-window-bar">
+      <span class="u-dots"><i></i><i></i><i></i></span>
+      <span>leonard@uni-bremen ~ fb3</span>
+    </div>
+    <div class="u-window-body">
+      <div><span class="u-accent">$</span> <span class="u-cmd">whoami</span></div>
+      <div><span class="u-ok">→</span> Leonard Haddad <span style="opacity:0.65">· M.Sc. CS · CEO @ IsraTech</span></div>
+      <div><span class="u-accent">$</span> <span class="u-cmd">ls -1 ./archive</span></div>
+      <div><span class="u-ok">→</span> campus-setup/ <span style="opacity:0.65">eduroam, git, azure &amp; printing</span></div>
+      <div><span class="u-ok">→</span> medieninformatik/ <span style="opacity:0.65">4 semesters slides &amp; Q&amp;A</span></div>
+      <div><span class="u-ok">→</span> praktische-inf/ <span style="opacity:0.65">java algos, oop &amp; latex</span></div>
+      <div><span class="u-ok">→</span> publications/ <span style="opacity:0.65">b-human (1.3), master &amp; ai</span></div>
+      <div><span class="u-ok">→</span> freetime/ <span style="opacity:0.65">python, cli &amp; side projects</span></div>
+    </div>
+  </div>
+</div>
 
-### Printing in FB3 Uni-Bremen
+<div class="u-kicker">New at Uni Bremen?</div>
 
-<details>
-<summary><b>Printing in MZH/FB3 at Uni Bremen</b></summary>
+## Day-1 Quickstart
 
-To print anything at FB3 (in the MZH), the computer science department uses a Raspberry Pi running the [PaperCut printer server software](https://www.papercut.com/tour/raspberry-pi/) outside the E0 rooms.
+<div class="u-quick-grid">
+  <a class="u-tile" href="WLAN/">
+    <div class="u-tile-head">
+      <span class="u-icon-box u-ico-emerald" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+      </span>
+      <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </div>
+    <div class="u-tile-title">Eduroam Wi-Fi</div>
+    <div class="u-tile-desc">Manual setup for macOS, Windows, Android &amp; Linux.</div>
+  </a>
 
-1. Navigate to `https://printerhost.informatik.uni-bremen.de/` and sign in with your university credentials.
-2. Upload your document and submit the print job.
-3. Hold your NFC tag against the printer reader and hit print.
+  <a class="u-tile" href="PraktischeInformatik/git/">
+    <div class="u-tile-head">
+      <span class="u-icon-box u-ico-blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      </span>
+      <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </div>
+    <div class="u-tile-title">WTF is Git?</div>
+    <div class="u-tile-desc">SSH keys, commits, branches &amp; merge conflicts.</div>
+  </a>
 
-**Note:** You get **300 free pages** of print per semester. Use them.
+  <a class="u-tile" href="campus-setup/#free-student-software">
+    <div class="u-tile-head">
+      <span class="u-icon-box u-ico-amber" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      </span>
+      <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </div>
+    <div class="u-tile-title">Free Windows &amp; Azure</div>
+    <div class="u-tile-desc">Claim student licenses and cloud credits.</div>
+  </a>
 
-</details>
+  <a class="u-tile" href="campus-setup/#printing-in-mzh-fb3">
+    <div class="u-tile-head">
+      <span class="u-icon-box u-ico-violet" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+      </span>
+      <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </div>
+    <div class="u-tile-title">Free MZH Printing</div>
+    <div class="u-tile-desc">How to use your 300 free pages / semester.</div>
+  </a>
+</div>
 
----
+<div class="u-kicker">Explore the Archive</div>
 
-## Medieninformatik Tutorials
+## Browse by Topic
 
-All tutorial slides and Q&A PDFs are organized by semester in the left sidebar or via the links below:
+<div class="u-grid u-grid-2">
+  <a class="u-hub-card" href="Medieninformatik/Medieninformatik1/WiSe2122/slides/">
+    <span class="u-icon-box u-ico-violet" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+    </span>
+    <div class="u-hub-body">
+      <div class="u-hub-top">
+        <span class="u-tile-title">Medieninformatik Slides</span>
+        <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="u-tile-desc">Four semesters of annotated MI 1 &amp; MI 2 tutorial decks and Q&amp;A sheets.</div>
+      <div class="u-hub-meta">
+        <span class="u-badge">WiSe 21/22</span>
+        <span class="u-badge">WiSe 20/21</span>
+        <span class="u-badge">WiSe 19/20</span>
+        <span class="u-badge">SoSe 21</span>
+      </div>
+    </div>
+  </a>
 
-* [Grundlagen der Medieninformatik 1 — Tutorium T08 (WiSe 21/22)](Medieninformatik/Medieninformatik1/WiSe2122/slides.md)
-* [Grundlagen der Medieninformatik 1 — Tutorium T12 (WiSe 20/21)](Medieninformatik/Medieninformatik1/WiSe2021/slides.md)
-* [Grundlagen der Medieninformatik 1 — Tutorium T15 (WiSe 19/20)](Medieninformatik/Medieninformatik1/WiSe1920/slides.md)
-* [Grundlagen der Medieninformatik 2 — Tutorium T04 (SoSe 21)](Medieninformatik/Medieninformatik2/SoSe2021/slides.md)
+  <a class="u-hub-card" href="praktische-informatik/">
+    <span class="u-icon-box u-ico-blue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </span>
+    <div class="u-hub-body">
+      <div class="u-hub-top">
+        <span class="u-tile-title">Praktische Informatik 1 &amp; 2</span>
+        <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="u-tile-desc">Java data structures, sorting &amp; search implementations, LaTeX templates, and Git videos.</div>
+      <div class="u-hub-meta">
+        <span class="u-badge">Java OOP</span>
+        <span class="u-badge">Algorithms</span>
+        <span class="u-badge">LaTeX</span>
+      </div>
+    </div>
+  </a>
 
----
+  <a class="u-hub-card" href="publications/">
+    <span class="u-icon-box u-ico-crimson" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </span>
+    <div class="u-hub-body">
+      <div class="u-hub-top">
+        <span class="u-tile-title">Publications &amp; Theses</span>
+        <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="u-tile-desc">B-Human RoboCup Bachelor thesis (1.3), Olfactory ML Master thesis, and research papers.</div>
+      <div class="u-hub-meta">
+        <span class="u-badge">B-Human</span>
+        <span class="u-badge">Machine Learning</span>
+        <span class="u-badge">Fraunhofer MEVIS</span>
+      </div>
+    </div>
+  </a>
 
-## Praktische Informatik + Exams
+  <a class="u-hub-card" href="freetime/">
+    <span class="u-icon-box u-ico-amber" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+    </span>
+    <div class="u-hub-body">
+      <div class="u-hub-top">
+        <span class="u-tile-title">Scripts, Tools &amp; Side Projects</span>
+        <svg class="u-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="u-tile-desc">PowerShell &amp; Python utilities, Glass Dock, UniMensa notifier, and YouTube channels.</div>
+      <div class="u-hub-meta">
+        <span class="u-badge">Python</span>
+        <span class="u-badge">PowerShell</span>
+        <span class="u-badge">Glass Dock</span>
+      </div>
+    </div>
+  </a>
+</div>
 
-### Praktische Informatik 1: Imperative Programmierung & OOP
-
-* **Git — Introduction, Setup and Usage:** [Watch on YouTube](https://www.youtube.com/watch?v=Sn01deXJ7M4)
-* **Setup SSH in Git:** [Watch on YouTube](https://www.youtube.com/watch?v=Px15O0sKXS0)
-* **Beispiele:** [LaTeX Introduction (GitHub)](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%201%20-%20Imperative%20Programmierung%20und%20Objektorientierung/LaTeX%20Introduction)
-
-### Praktische Informatik 2: Algorithmen und Datenstrukturen
-
-![Data Structures Banner](https://miro.medium.com/max/3118/1*iwPLQjyFYRTVeQ2cb4S9rA.png)
-
-| Topic | Resource | Links |
-| :--- | :--- | :--- |
-| **Interfaces** | Iterator Implementation | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Iterator%20Implementation) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Iterator%20Implementation) |
-| **Trees & Lists** | Simple Linked List | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Nodes,%20LinkedLists,%20Trees/LinkedList) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Nodes%2C%20LinkedLists%2C%20Trees/LinkedList) |
-| **Trees & Lists** | Double Linked List | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Nodes,%20LinkedLists,%20Trees/Double%20LinkedList) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Nodes%2C%20LinkedLists%2C%20Trees/Double%20LinkedList) |
-| **Trees & Lists** | Simple Tree | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Nodes,%20LinkedLists,%20Trees/SimpleTree) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Nodes%2C%20LinkedLists%2C%20Trees/SimpleTree) |
-| **Search** | Linear Search | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Search%20Algorithms/LinearSearch) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Search%20Algorithms/LinearSearch) |
-| **Search** | Binary Search | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Search%20Algorithms/BinarySearch) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Search%20Algorithms/BinarySearch) |
-| **Sorting** | Bubble Sort | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/BubbleSort) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/BubbleSort) |
-| **Sorting** | Insertion Sort | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/InsertionSort) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/InsertionSort) |
-| **Sorting** | Merge Sort | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/MergeSort) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/MergeSort) |
-| **Sorting** | Quicksort | [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/3.%20Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/QuickSort) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Beispiele/Praktische%20Informatik%202%20-%20Datenstrukturen%20und%20Algorithmen/Sorting%20Algorithms/QuickSort) |
-
----
-
-## Things for your Free-Time
-
-My [other website](https://leolion.tk) offers tools for bank balance forecasts, investment yield calculations, password creation, and command-line automation.
-
-### PowerShell & Batch
-
-* **PowerShell Bubble Sort:** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Powershell/Algorithms/BubbleSort)
-* **BATCH Introduction:** [GitLab](https://gitlab.informatik.uni-bremen.de/s_xsipo6/university_stuff/tree/master/Etc%20in%20der%20Freizeit/Spass%20mit%20SHELL) · [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Spass%20mit%20SHELL)
-* **Password-Protected Self-Defending USB:** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Spass%20mit%20SHELL/2.%20Password-Protected%20Self-Defending%20USB)
-* **3-Line PC Crasher:** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Spass%20mit%20SHELL/3.%20PC%20CRASHER)
-
-### Python Projects
-
-* **Chatroom using TCP Sockets:** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/Chatroom)
-* **Network Tool:** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/Network%20Tool)
-* **Open-Port Checker:** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/PortChecker)
-* **RGB-YCbCr-DCT Converter (MI-1):** [GitHub](https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/RGB-DCT-Q)
-
-![Shell Screenshot](Data/Shell.PNG)
-
----
-
-## Publications
-
-### B-More-Human: Dynamic Cheering Reactions for Humanoid Football-Robots (Bachelor Thesis)
-
-![B-Human Robots](Publications/data/b-human.jpg)
-
-The B-Human football robots were previously incapable of showing emotions during RoboCup games. This thesis introduced dynamic cheering mechanisms across the B-Human framework.
-
-* **Bachelor Thesis:** [BA_B-More-Human_leonard_haddad_SoSe22.pdf](Publications/BA_B-More-Human_leonard_haddad_SoSe22.pdf) (Grade: 1.3)
-* **Master Thesis:** [MA_leonard_haddad.pdf](Publications/MA_leonard_haddad.pdf)
-* **Additional Papers:** [IuG.pdf](Publications/IuG.pdf) · [trash-separation.pdf](Publications/trash-separation.pdf)
-
----
-
-## More from Me
-
-### Android Apps (Google Play)
-
-* **Sharky the Hungry Sharkfish Game:** [Google Play](https://play.google.com/store/apps/details?id=com.SpaceAhoy.Sharky) — Family-friendly, free, and ad-free arcade game.
-* **SemesterPlaner:** [Google Play](https://play.google.com/store/apps/details?id=com.spaceahoy.semesterplaner) — Automated schedule table generator with PNG export.
-* **Open-Source Password Generator App:** [Google Play](https://play.google.com/store/apps/details?id=processing.test.password_generator) · [Source Code (GitHub)](https://github.com/leolion3/App-Tutorial/tree/master/Password_Generator)
-
-### YouTube Channels
-
-* [StrongLions (Gaming Channel)](https://www.youtube.com/channel/UCesXd6uUzs3LGpHQXNAQ3sQ)
-* [The Hi-Tech Lounge (Tutorials & Tech)](https://www.youtube.com/channel/UCxBBrZxnsifQsfCK_Rdbj3Q)
-
----
-
-## Contact
-
-* **University Email:** [s_xsipo6@uni-bremen.de](mailto:s_xsipo6@uni-bremen.de) (English, German, Arabic, or Hebrew)
-* **Facebook:** [Leonard Haddad](https://www.facebook.com/leonard.haddad)
-* **Instagram:** [@xleolion3](https://www.instagram.com/xleolion3)
-* **Curriculum Vitae:** [View CV (PNG)](Data/CV-ENG.png)
+<div class="u-author-bar">
+  <div class="u-author-left">
+    <div class="u-avatar" aria-hidden="true">LH</div>
+    <div class="u-author-text">
+      <div class="u-author-name">Curated by Leonard Haddad</div>
+      <div class="u-author-role">CS Graduate (Uni Bremen) · Senior Software Engineer at Horváth.AI · CEO at IsraTech · Ex-DLR &amp; adesso SE</div>
+    </div>
+  </div>
+  <div class="u-author-actions">
+    <a class="u-pill" href="https://leolion.tk" target="_blank" rel="noopener">Portfolio ↗</a>
+    <a class="u-pill" href="https://isratech.software" target="_blank" rel="noopener">IsraTech ↗</a>
+    <a class="u-btn u-btn-primary" href="mailto:haddad@isratech.software">Get in Touch</a>
+  </div>
+</div>

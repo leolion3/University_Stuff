@@ -1,37 +1,73 @@
 site_name: University Stuff — Leonard Haddad
-site_url: https://uni.leolion.tk
+site_url: https://uni.leolion.tk/
+site_author: Leonard Haddad
+site_description: University of Bremen computer science notes, Medieninformatik slides, technical guides, and scripts by Leonard Haddad.
 repo_url: https://github.com/leolion3/University_Stuff
 repo_name: leolion3/University_Stuff
+copyright: 'Built by <a href="https://leonardhaddad.com" target="_blank" rel="noopener">Leonard Haddad</a>'
 
-# Standard MkDocs directory layout (reads from ./docs, builds to ./site)
 docs_dir: docs
 site_dir: site
 
 theme:
-  name: readthedocs
-  highlightjs: true
-  hljs_languages:
-    - python
-    - java
-    - bash
-    - powershell
-    - latex
-  include_homepage_in_sidebar: true
-  prev_next_buttons_location: bottom
-  navigation_depth: 4
+  name: material
+  custom_dir: overrides
+  favicon: https://www.uni-bremen.de/_assets/8ec6f74154680cbbd6366024eea31e0b/Icons/favicon.ico
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
 
 nav:
   - Home: index.md
-  - Technical Guides:
+  - Campus Setup:
+      - Overview & Freebies: campus-setup.md
       - Eduroam Wi-Fi: WLAN/README.md
       - WTF is Git?: PraktischeInformatik/git/README.md
+  - Praktische Informatik: praktische-informatik.md
   - Medieninformatik:
       - MI 1 (WiSe 21/22): Medieninformatik/Medieninformatik1/WiSe2122/slides.md
       - MI 1 (WiSe 20/21): Medieninformatik/Medieninformatik1/WiSe2021/slides.md
       - MI 1 (WiSe 19/20): Medieninformatik/Medieninformatik1/WiSe1920/slides.md
       - MI 2 (SoSe 21): Medieninformatik/Medieninformatik2/SoSe2021/slides.md
-  - Freetime & Scripts: freetime/index.md
+  - Publications: publications.md
+  - Scripts & Projects: freetime/index.md
 
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/leolion3/University_Stuff
+      name: GitHub Repository
+    - icon: fontawesome/solid/globe
+      link: https://leonardhaddad.com
+      name: More Projects by Leonard Haddad
+
+extra_css:
+  - stylesheets/extra.css
+  
 markdown_extensions:
   - admonition
   - attr_list
@@ -41,6 +77,9 @@ markdown_extensions:
       permalink: true
       toc_depth: 4
   - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences
   - pymdownx.snippets:
       base_path: ["docs"]

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% set title = config.site_name %}
+  {% if page and page.title and not page.is_homepage %}
+    {% set title = page.title ~ " — " ~ config.site_name %}
+  {% endif %}
+  {% set description = page.meta.description if (page and page.meta and page.meta.description) else config.site_description %}
+  {% set canonical = page.canonical_url if (page and page.canonical_url) else config.site_url %}
+  {% set preview_image = config.site_url ~ "Publications/data/b-human.jpg" %}
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ config.site_name }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:image" content="{{ preview_image }}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="University of Bremen — University Stuff by Leonard Haddad" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ title }}" />
+  <meta name="twitter:description" content="{{ description }}" />
+  <meta name="twitter:image" content="{{ preview_image }}" />
+
+  <!-- Structured Data (JSON-LD: WebSite + Person + Breadcrumbs) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://leolion.tk/#person",
+        "name": "Leonard Haddad",
+        "jobTitle": "Software Engineer, AI Consultant & CEO",
+        "url": "https://leolion.tk/",
+        "email": "mailto:haddad@isratech.software",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Bremen",
+          "url": "https://www.uni-bremen.de/"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "IsraTech",
+          "url": "https://isratech.software"
+        },
+        "sameAs": [
+          "https://leolion.tk/",
+          "https://leonardhaddad.com/",
+          "https://isratech.software/",
+          "https://glassdock.dev/",
+          "https://github.com/leolion3",
+          "https://www.linkedin.com/in/leonard-haddad/",
+          "https://www.facebook.com/leonard.haddad/",
+          "https://www.instagram.com/xleolion3/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ config.site_url }}#website",
+        "name": "{{ config.site_name }}",
+        "url": "{{ config.site_url }}",
+        "description": "{{ description }}",
+        "image": "{{ preview_image }}",
+        "author": {
+          "@id": "https://leolion.tk/#person"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "University Stuff",
+            "item": "{{ config.site_url }}"
+          }{% if page and not page.is_homepage %},
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "{{ page.title }}",
+            "item": "{{ canonical }}"
+          }{% endif %}
+        ]
+      }
+    ]
+  }
+  </script>
+{% endblock %}

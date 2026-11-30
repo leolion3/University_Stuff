@@ -1,213 +1,369 @@
-# Git
+<div class="u-hero">
+  <span class="u-eyebrow">University of Bremen · Praktische Informatik</span>
+  <h1>WTF is Git?</h1>
+  <p class="u-lead">An oversimplified, no-nonsense guide to version control, SSH keys, everyday commands, branches, and fixing merge conflicts without losing your mind.</p>
+  <div class="u-actions">
+    <a class="u-pill" href="#ssh-vs-https">SSH Setup</a>
+    <a class="u-pill" href="#how-does-git-work-oversimplified">Core Workflow</a>
+    <a class="u-pill" href="#branches">Branches &amp; Merging</a>
+    <a class="u-pill" href="#pull-requests-merge-requests">Pull Requests</a>
+    <a class="u-pill" href="#quick-cheat-sheet">Cheat Sheet</a>
+  </div>
+</div>
 
-## Wtf ist git?
+## What is Git?
 
-To quote Wikipedia (yes it's no scientific source, gimme a break): "Git is software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development. Its goals include speed, data integrity, and support for distributed, non-linear workflows."
+To quote Wikipedia (yes, not a scientific source—give me a break):
 
-## Ok... what does this mean for me?
+> *"Git is software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development. Its goals include speed, data integrity, and support for distributed, non-linear workflows."*
 
-When working on a project together, sending files back and forth using Whatsapp or whatever is not just a hustle but unscalable with very large projects - thats where git comes in handy.
-Git tracks all the changes you (and other devs) have done on a project and attempts to merge (join) these changes together when you upload your changes.
+### Okay... what does that actually mean for me?
 
-## You said upload, where to?
+When you work on a university project with a team, zipping folders and sending `Final_v3_ACTUALLY_FINAL.zip` back and forth on WhatsApp is not just a hassle—it completely falls apart as soon as two people edit the same project at once.
 
-Git works with Git Repositories. For the sake of simplicity, we will say that a git repository is just a "Storage device in the cloud" that has a log of all changes that each developer has published (e.g. like a file manager that knows when which files were created, changed, deleted, etc.).
+**Git** solves this by acting like a time machine for your codebase:
 
-Popular platforms for hosting git repositories include Github (now owned by Microsoft) and Gitlab.
+* It tracks every change you (and your teammates) make, down to the individual line.
+* It lets you jump back to older working versions whenever something breaks.
+* It automatically combines (**merges**) everyone's work when you sync your changes.
 
-## SSH vs HTTPs
+### Where do my changes get uploaded?
 
-When working with remote git repositories, one can either use SSH oder HTTPs to authenticate with the remote hosting provider (the one hosting the repositories).
-HTTPs uses Username-Password authentication while SSH uses Public-Private key authentication.
+Git works with **repositories** ("repos"). For simplicity, think of a remote Git repository as a cloud folder that doesn't just store your files—it stores the complete history of every creation, edit, and deletion ever made to them.
 
-### Public-Private key authentication
+The two platforms you will run into most are **GitHub** and **GitLab** (Uni Bremen's FB3 hosts its own GitLab instance at `gitlab.informatik.uni-bremen.de`).
 
-In a Public/Private key architecture the public key is used to encrypt information and the private key is used to decrypt information. This works thanks to some very fancy mathematics that I will not discuss here.
+---
 
-When authenticating with a remote server you and the remote server know each others Public keys and use these to establish a TLS Tunnel (a secure encrypted tunnel) to exchange information.
+## First-Time Setup
 
-The Public key may be shared publicly, the private key, however, **must never be shared**.  
+Before making your first commit on a new computer, tell Git who you are so your commits are labeled properly:
 
-Many people prefer SSH over HTTPs, both because it can be more secure (depending on your password strength and many other factors) and because its much less of a hustle to work with.
+```bash
+git config --global user.name "Leonard Haddad"
+git config --global user.email "your_studip_name@uni-bremen.de"
+git config --global init.defaultBranch main
+```
+
+You can verify your configuration at any time:
+
+```console
+$ git config --list
+user.name=Leonard Haddad
+user.email=your_studip_name@uni-bremen.de
+init.defaultbranch=main
+```
+
+---
+
+## SSH vs. HTTPS
+
+When talking to a remote hosting provider (GitHub/GitLab), you can connect over either **HTTPS** or **SSH**:
+
+| Method | How It Authenticates | Pros & Cons |
+| :--- | :--- | :--- |
+| **HTTPS** | Username + **Personal Access Token (PAT)** *(GitHub & GitLab no longer accept plain account passwords for Git)* | Works everywhere (even behind strict firewalls), but requires setting up a token or credential manager. |
+| **SSH** | **Public / Private Keypair** | Set up once per machine, then push/pull password-free (or with a cached passphrase). |
+
+### How Public-Private Key Authentication Works
+
+In asymmetric cryptography, keys come in a mathematically linked pair:
+
+* **Public key** (`.pub`): Safe to share with anyone—you upload this to GitHub or GitLab.
+* **Private key** (no extension): Stays strictly on your machine and **must never be shared**.
+
+When you connect over SSH, the server encrypts/negotiates a secure **SSH session** and sends your computer a cryptographic challenge. Your computer signs that challenge using your **private key**, and the server verifies the signature using your **public key**—proving your identity without your private key ever leaving your laptop.
 
 ### Generating an SSH Keypair
 
-- To use SSH instead of HTTPs, launch a terminal of your choice (on Windows the Windows Terminal is excellent, powershell is fine and cmd is crap to work with) and then enter the command
+Open a terminal (on Windows, **Windows Terminal** with PowerShell or Git Bash is great; avoid legacy `cmd`) and generate an **Ed25519** keypair—the modern standard recommended by both GitHub and GitLab:
 
 ```bash
-ssh-keygen -t rsa -b 4096
+ssh-keygen -t ed25519 -C "your_email@uni-bremen.de"
 ```
 
-This will launch the *ssh-keygen* application and provide it the parameters *-t rsa* for "type: RSA" and *-b 4096* for specifying that the key should be 4096 Bits long. The number can be replace by any number greater than 2048, however the bigger the number the more secure it is. **1024 should not be used anymore** as it has theoretically been proven to be insecure.  
+!!! note "Older Systems"
+    If you're on a very old system that doesn't support Ed25519, fall back to 4096-bit RSA: `ssh-keygen -t rsa -b 4096 -C "your_email@uni-bremen.de"`. Never use 1024-bit RSA—it is no longer considered secure.
 
-If you want to know what RSA means, please take the time to read up on the RSA Algorithm.
+Here is what the interactive prompt looks like:
 
-- After entering the command it will ask you where you would like to save your key (and it will show you the default path "~/.ssh/"), you **do not want to change this unless you know what you are doing**, in which case you would probably not be reading this article. Just hit enter without entering anything.
-
-- It will then ask you to enter a password for your key. You can leave this field blank, it will however be less secure as anyone with your private key will be able to immitate you.
-
-After entering a passphrase it will take a couple seconds to generate the key (on slow systems), and will then print out the key's randomart.
-
-### Adding SSH Public key to Gitlab/Github
-
-Now to add your key to Gitlab/Github (the process is identical), you want to first copy your public key.
-
-- To do this, enter the following command (also works on Windows using WT oder powershell):
-
-```bash
-cat ~/.ssh/id_rsa.pub
+```console
+$ ssh-keygen -t ed25519 -C "s_xsipo6@uni-bremen.de"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/leonard/.ssh/id_ed25519):   <-- Just press Enter
+Enter passphrase (empty for no passphrase):                           <-- Optional password
+Enter same passphrase again:
+Your identification has been saved in /home/leonard/.ssh/id_ed25519
+Your public key has been saved in /home/leonard/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:4kX9pL... s_xsipo6@uni-bremen.de
+The key's randomart image is:
++--[ED25519 256]--+
+|      ..o+o.     |
+|     . o.=o .    |
+|      o *+.o     |
++----[SHA256]-----+
 ```
 
-Notice the ".pub" following the filename? That indicates its the public key. The private key is stored by default in "~/.ssh/id_rsa". 
+1. **Save location:** Hit **Enter** to keep the default path (`~/.ssh/id_ed25519`). Don't change this unless you know how to configure `~/.ssh/config`.
+2. **Passphrase:** Adding a passphrase encrypts your private key on disk so nobody can impersonate you if your laptop is stolen. You can leave it blank for convenience, though it is less secure.
 
-This will print out the key. You want to highlight it from the first "-" before "BEGIN RSA PUBLIC KEY" and up until the last "-" after "END RSA PUBLIC KEY" and copy it (in WT/Powershell using the right click mouse button copies whatever text it highlighted to the clipboard).
+### Adding Your Public Key to GitHub or GitLab
 
-- Navigate onto Github and go to your account settings. Click on "SSH and GPG Keys" and under "SSH Keys" click on "New SSH Key".
+Print your **public** key to the terminal (works on macOS, Linux, and Windows PowerShell):
 
-- Leave the Title empty for now and paste your key under "Key" into the input box. The title will be set automatically, you can however change this to whatever you want. The only use of the title is for you to be able to distinguish your different keys.
-
-## How does git work? (Oversimplified)
-
-We will use a simple work-life-analogy to demonstrate how git works.
-
-### Remote repository
-
-Consider yourself working in an office. Your archiving department has a cardboard box containing a projects papers (A4 papers), this box containing the "original" documents is the "remote repository" (hosted on Github/Gitlab).
-
-### Cloning and local repository
-
-When you "clone" a repository, you are basically going into your boss' office, taking his papers, copying them and putting the copies into your own cardboard box. Your own cardboard box is your "local repository" - the one that exists on your own system. 
-
-To clone a repository we use the 
-
-```bash
-git clone /link/to/repository
+```console
+$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyDataGoesHere1234567890 s_xsipo6@uni-bremen.de
 ```
 
-command.
+!!! danger "Always Copy the `.pub` File—Never the Private Key!"
+    * **Public key (`id_ed25519.pub`):** A **single line** starting with `ssh-ed25519 ...` (or `ssh-rsa ...`). **Copy this.**
+    * **Private key (`id_ed25519`):** Multiple lines wrapped in `-----BEGIN OPENSSH PRIVATE KEY-----`. **Never share or paste this anywhere.**
 
-### Git Add
+1. Copy the entire single line output from `cat ~/.ssh/id_ed25519.pub`.
+2. **GitHub:** Go to **Settings → SSH and GPG keys → New SSH key**.
+   **GitLab:** Go to **Preferences → SSH Keys → Add new key**.
+3. Give it a recognizable title (e.g., `ThinkPad Linux` or `MacBook Air`), paste the key into the **Key** box, and save.
+4. Test that your connection works:
 
-For you to work on your papers you need to take them out of the box. When the papers have been changed, you put them back in the box. This is identical to using the
-
-```bash
-git add fileName
+```console
+$ ssh -T git@github.com
+Hi leolion3! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-command, with which you add your changed files to a "commit".
+*(For Uni Bremen GitLab, test with `ssh -T git@gitlab.informatik.uni-bremen.de`.)*
 
-### Git Commit
+---
 
-When you commit your changes you are basically taking your box (with all the new changes), closing it with a lid and adding a label on top with a "commit message" of your choice (it should correspond to whatever you have done, be short but precise) for the archiving department. The commit will contain a "label" which is auto-generated (in our analogy by the label printer) and used to distinguish different commits. 
+## How Does Git Work? (Oversimplified)
 
-Doing this is identical to using the command
+Let's use a simple office analogy to see how every daily Git command fits together.
 
-```bash
-git commit -m "commit message"
+### 1. Remote & Local Repositories (`git clone`)
+
+Imagine you work in an office. The archiving department holds a master cardboard box full of A4 project papers—that's the **remote repository** (on GitHub/GitLab).
+
+When you **clone** a repository, you walk into the archiving room, photocopy the entire project (including its history), and put it into your own cardboard box at your desk. That copy on your computer is your **local repository**.
+
+```console
+$ git clone git@github.com:leolion3/my-project.git
+Cloning into 'my-project'...
+remote: Enumerating objects: 42, done.
+Receiving objects: 100% (42/42), 14.2 KiB | 4.7 MiB/s, done.
+$ cd my-project
 ```
 
-There are more ways of doing this:
+### 2. Checking Your Desk (`git status`)
 
-```bash
-git commit -a # -> opens whatever text editor was assigned to be used with git, the message can be entered inside the text editor and when the file is saved the message is applied
-git commit --amend # Identical to -a
-git commit --message "commit message" # Identical to -m
+Before staging or committing anything, run `git status`. It tells you which branch you're on, which files you edited, and which ones are ready to be saved:
+
+```console
+$ git status
+On branch main
+Changes not staged for commit:
+  modified:   src/Main.java
+
+Untracked files:
+  src/Helper.java
 ```
 
-### Git Push and Conflicts
+### 3. Staging Changes (`git add`)
 
-When pushing your changes, you are taking your closed box and handing to to the workers at the archiving department, who will attempt to add your changes to the original papers in the remote repository. He will check whatever changes you have made and append them to the remote files. If you have shredded any of your papers (deleted files), he will proceed to shred the ones he has, and if you have added any papers he will copy them and add them to his own box.
-
-This is identical to using the command 
+To work on papers, you pull them out of the box onto your desk. When you're happy with your edits and want them included in your next snapshot, you place those specific papers into the **staging area** (ready to be boxed up):
 
 ```bash
-git push
+# Stage a single file
+git add src/Main.java
+
+# Stage multiple specific files
+git add src/Main.java src/Helper.java
+
+# Stage ALL modified, new, and deleted files in the repository
+git add .
 ```
 
-Sometimes the archiving department receives multiple boxes that have changed the same paper at the same spots (same file and same lines, for instance in a java file). This will result in what we call a "Conflict".
+### 4. Saving a Snapshot (`git commit`)
 
-The changes of your co-worker have already been applied since he came in first, so now the archiving worker asks you to "fix the conflicts". This means you open your box and the archiving departments one, compare the two files and choose which changes should be kept and which should be discarded. Once the conflicts have been fixed, another commit is created (with your box) with a label saying that the conflicts have been resolved. This commit contains the newest version of the documents and will overwrite whatever is present in the archiving department's box.
+Committing means putting the lid on your box of staged changes and slapping a descriptive label (your **commit message**) on top. Git's "label printer" also attaches a unique hash ID (like `a3f91c2`), your name, and a timestamp so every snapshot can be tracked later.
 
-### Git Pull
+```console
+$ git commit -m "Add binary search implementation"
+[main a3f91c2] Add binary search implementation
+ 2 files changed, 48 insertions(+), 3 deletions(-)
+ create mode 100644 src/Helper.java
+```
 
-To fetch whatever changes have happened to the original documents, you ask an archiving department worker to hand you copies of whatever files have changed so you may add them to your own box. Doing this may result in conflicts that need to be resolved.
-
-To do this, use the command
-
-```bash
-git pull
-``` 
-
-### Git Fetch
-
-To fetch the remote changes without actually updating your own documents (e.g. you know what changed but your files are still old), use the command
+Useful `commit` variations:
 
 ```bash
+# Standard commit with an inline message
+git commit -m "Fix null pointer in LinkedList"
+
+# Opens your configured text editor to write a longer multi-line message
+git commit
+
+# Automatically stage all ALREADY-TRACKED modified/deleted files, then commit
+# (Note: does NOT include brand-new untracked files!)
+git commit -am "Update README typos"
+
+# Modify the PREVIOUS commit (e.g., fix a typo in the last message or include a forgotten staged file)
+git commit --amend -m "Fix null pointer in LinkedList.remove()"
+```
+
+!!! warning "Be Careful with `--amend`"
+    `git commit --amend` rewrites your last commit into a brand-new commit ID. It's great for fixing mistakes locally, but avoid amending commits you have already pushed to a shared branch.
+
+### 5. Uploading Changes & Merge Conflicts (`git push`)
+
+Pushing means carrying your sealed commits to the archiving department so they can update the master box. Added files get copied in, edited files get updated, and deleted files get shredded:
+
+```console
+$ git push
+Enumerating objects: 6, done.
+Writing objects: 100% (4/4), 612 bytes | 612.00 KiB/s, done.
+To github.com:leolion3/my-project.git
+   91b04e1..a3f91c2  main -> main
+```
+
+#### What happens when there's a Conflict?
+
+If a teammate pushed changes to the **same file and the same lines** before you, Git refuses to blindly overwrite their work:
+
+```console
+$ git push
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'github.com:leolion3/my-project.git'
+hint: Updates were rejected because the remote contains work that you do not have locally.
+```
+
+To fix it, run `git pull`. Git will mark the clashing lines directly inside the file:
+
+```java
+<<<<<<< HEAD
+int maxRetries = 5;   // Your local change
+=======
+int maxRetries = 10;  // Your teammate's change from the remote
+>>>>>>> 8c2d9f1a
+```
+
+Resolve it in three steps:
+
+1. Open the file, decide what the final code should look like, and **delete the `<<<<<<<`, `=======`, and `>>>>>>>` markers**.
+2. Stage and commit the resolved file:
+   ```bash
+   git add src/Main.java
+   git commit -m "Resolve merge conflict in Main.java"
+   ```
+3. Push again with `git push`.
+
+### 6. Syncing Changes (`git pull` vs. `git fetch`)
+
+| Command | What It Does | Office Analogy |
+| :--- | :--- | :--- |
+| **`git fetch`** | Downloads information about remote changes **without** touching your local files. | Checking what's new in the archive room without changing the papers on your desk. |
+| **`git pull`** | Runs `git fetch` **and immediately merges** the remote changes into your current branch. | Bringing the latest copies back to your desk and merging them into your box right away. |
+
+```bash
+# Safely inspect what changed on the remote first
 git fetch
+git log HEAD..origin/main --oneline
+
+# Or fetch + merge directly into your current branch
+git pull
 ```
 
-### Branches
+---
 
-What if you are asked to work on a side project without changing the archiving department's documents? This is where branches come in.
+## Branches
 
-Creating a new branch is identical to asking the archiving department to create a new box (your branch on the remote repository) with a given label. Now, whenever you change your files, you no longer join them with the original documents, but rather with your box in the archiving department (note that you still work on your own copy of the documents and push your changes to the archiving department).
+What if you need to build a new feature or experiment with a risky refactor without breaking the working `main` codebase? That's what **branches** are for.
 
-To create a new branch, use the command
+Creating a branch is like opening a separate parallel workspace. You can make as many commits as you want on your branch while `main` stays clean and untouched.
 
-```bash
-git checkout -b newBranchName
-```
-
-With the **checkout** command you can checkout files (if you want to discard changes in a given file for instance) and swap the current working branch.
-
-The "-b" symbolises that you wish to create a new branch using your current changes (even uncommitted). The "newBranchName" is the label your branch will have.
-
-**Note:** Even though you have changed the branch locally, the remote doesn't know that this branch exists (because git on your system does not automatically synchronise with the remote server, unlike tools like SVN). 
-
-To publish your branch on the remote, enter the command
+### Creating & Switching Branches
 
 ```bash
-git push --set-upstream origin newBranchName
-```
+# Create a new branch and switch to it immediately
+git switch -c feature/login
+# (Older equivalent you'll still see everywhere: git checkout -b feature/login)
 
-This will add the new branch to the remote and push your current changes to it.
+# Switch between existing branches
+git switch main
+# (Older equivalent: git checkout main)
 
-- To see a list of available branches, use the command
-
-```bash
+# List all local branches (* marks your current branch)
 git branch
 ```
 
-- To delete a branch, use the command
+### Publishing a Local Branch
 
-```bash
-git branch --delte branchName
+Git is decentralized—creating a branch locally does **not** automatically create it on GitHub/GitLab. The first time you push a new branch, link it to the remote with `-u` (`--set-upstream`):
+
+```console
+$ git push -u origin feature/login
+ * [new branch]      feature/login -> feature/login
+branch 'feature/login' set up to track 'origin/feature/login'.
 ```
 
-- To switch to a branch, use the command
+After that first push, a plain `git push` is all you need on that branch.
+
+### Deleting Branches
 
 ```bash
-git checkout branchName
+# Safe delete (only succeeds if the branch has already been merged)
+git branch -d feature/login
+
+# Force delete (discards unmerged commits on that branch)
+git branch -D feature/abandoned-idea
 ```
 
-### Merging branches
+### Merging Branches
 
-When you and your co-workers are working on implementing different features you will often be working on different branches. You can however join your changes with that of a colleague. To do this, switch to whatever branch you want your colleagues changes to be joined with (**your branch** will receive **their changes**) and use the command
+Once a feature branch is finished, switch to the branch that should **receive** the changes (e.g., `main`), then merge the other branch into it:
 
-```bash
-git merge otherBranchName
-```  
+```console
+$ git switch main
+Switched to branch 'main'
+$ git merge feature/login
+Updating a3f91c2..f4e890b
+Fast-forward
+ src/Login.java | 64 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+```
 
-This may result in conflicts, which will need to be resolved.
+If both branches edited the same lines, Git pauses and asks you to resolve the conflicts using the exact same steps shown above.
 
-### Pull Requests
+---
 
-In a normal office environment you will normally never push your changes directly to the "master" (newly called "main" branch), so that you don't break a working software by pushing buggy code. Rather, you will be working on your own branch to implement a given feature. 
+## Pull Requests / Merge Requests
 
-When your branch has the feature ready, in order to publish the feature to the working software, your branch will need to me merged onto the main branch. This is done by creating a "pull-request". **Note** that it is possible to switch to the main branch and use the merge command mentioned previously to add the changes onto the main branch, this however does not work in corporate projects as the main branch is often "protected" - which means it cannot be directly modified.
+In real team and company projects, you almost never push directly to `main`—it is usually **protected** so buggy code can't break production.
 
-When creating a pull-request you are notifying your superiors that a change is ready to be joined onto the main branch. Workers assigned to evaluate your code will review whaever changes you have made and add their opinions on things that you should change. After changing everything accordingly an authorised worker will merge your branch onto the main branch, bringing the feature to life in the production software. 
+Instead, the standard workflow looks like this:
 
-## Conclusion
+1. Create a feature branch (`git switch -c fix/navbar-bug`).
+2. Make your commits and push the branch (`git push -u origin fix/navbar-bug`).
+3. Open a **Pull Request (PR)** on GitHub—or a **Merge Request (MR)** on GitLab.
+4. Teammates review your diff, leave comments, and suggest improvements.
+5. Push any requested fixes to the same branch (the PR/MR updates automatically).
+6. Once approved (and automated tests pass), an authorized reviewer merges your branch into `main`.
 
-This was a quick walkthrough of some of the features git has to offer. Git is a very mighty tool if used appropriately and an essential tool every developer should know.
+---
+
+## Quick Cheat Sheet
+
+| Goal | Command |
+| :--- | :--- |
+| Download an existing repo | `git clone <url>` |
+| See changed & staged files | `git status` |
+| View recent commit history | `git log --oneline -n 10` |
+| Stage a file / all files | `git add <file>` / `git add .` |
+| Commit staged changes | `git commit -m "message"` |
+| Undo unstaged edits in a file | `git restore <file>` |
+| Download + merge latest changes | `git pull` |
+| Upload commits to remote | `git push` |
+| Create & switch to a new branch | `git switch -c <branch>` |
+| Publish a new branch to remote | `git push -u origin <branch>` |
+| Merge another branch into current | `git merge <other-branch>` |
+| Delete a merged local branch | `git branch -d <branch>` |

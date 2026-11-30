@@ -1,0 +1,1476 @@
+/* ==========================================================================
+   University of Bremen — Calm Modern Editorial Theme for MkDocs Material
+   ========================================================================== */
+
+:root {
+  --ub-crimson: #b81d38;
+  --ub-crimson-hover: #99172e;
+}
+
+/* ---------- Light Mode (Soft Off-White Canvas + Crisp Elevated Cards) ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #f6f7f9;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #eef0f4;
+  --md-primary-bg-color: #1c2026;
+  --md-primary-bg-color--light: #5c6675;
+
+  --md-accent-fg-color: var(--ub-crimson);
+  --md-accent-fg-color--transparent: rgba(184, 29, 56, 0.08);
+
+  --md-default-bg-color: #f6f7f9;
+  --md-default-fg-color: #1c2026;
+  --md-default-fg-color--light: #4b5563;
+  --md-default-fg-color--lighter: #6b7280;
+  --md-default-fg-color--lightest: rgba(28, 32, 38, 0.05);
+
+  --md-typeset-a-color: #255ca8;
+  --md-code-bg-color: #eceff4;
+  --md-code-fg-color: #1c2026;
+
+  --md-footer-bg-color: #f0f2f6;
+  --md-footer-bg-color--dark: #e6e9ef;
+  --md-footer-fg-color: #374151;
+  --md-footer-fg-color--light: #4b5563;
+  --md-footer-fg-color--lighter: #6b7280;
+
+  --u-nav-bg: rgba(246, 247, 249, 0.88);
+  --u-surface: #ffffff;
+  --u-surface-subtle: #f1f3f7;
+  --u-border: rgba(28, 32, 38, 0.08);
+  --u-border-strong: rgba(28, 32, 38, 0.15);
+  --u-muted: #5a6473;
+  --u-link: #255ca8;
+  --u-link-hover: #1a4480;
+  --u-badge-bg: #f1f3f7;
+  --u-badge-fg: #475467;
+  --u-btn-primary-bg: #1c2026;
+  --u-btn-primary-fg: #ffffff;
+  --u-btn-primary-hover: #323842;
+  --u-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.03);
+  --u-shadow-hover: 0 8px 24px -8px rgba(16, 24, 40, 0.12), 0 2px 6px -2px rgba(16, 24, 40, 0.05);
+}
+
+/* ---------- Dark Mode (Soft Charcoal + Lifted Slate Cards, Zero Halation) ---------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #111318;
+  --md-primary-fg-color--light: #181b22;
+  --md-primary-fg-color--dark: #0c0e12;
+  --md-primary-bg-color: #e4e7ec;
+  --md-primary-bg-color--light: #98a2b3;
+
+  --md-accent-fg-color: #f0657d;
+  --md-accent-fg-color--transparent: rgba(240, 101, 125, 0.14);
+
+  --md-default-bg-color: #111318;
+  --md-default-fg-color: #e4e7ec;
+  --md-default-fg-color--light: #a6b0bf;
+  --md-default-fg-color--lighter: #7c8696;
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.05);
+
+  --md-typeset-a-color: #7ab0f5;
+  --md-code-bg-color: #191d26;
+  --md-code-fg-color: #dde2ea;
+
+  --md-footer-bg-color: #0e1015;
+  --md-footer-bg-color--dark: #0a0c10;
+  --md-footer-fg-color: #a6b0bf;
+  --md-footer-fg-color--light: #7c8696;
+  --md-footer-fg-color--lighter: #606978;
+
+  --u-nav-bg: rgba(17, 19, 24, 0.86);
+  --u-surface: #181b22;
+  --u-surface-subtle: #1e222b;
+  --u-border: rgba(255, 255, 255, 0.07);
+  --u-border-strong: rgba(255, 255, 255, 0.15);
+  --u-muted: #9aa3b2;
+  --u-link: #7ab0f5;
+  --u-link-hover: #a3c9fa;
+  --u-badge-bg: #222733;
+  --u-badge-fg: #c6cdd8;
+  --u-btn-primary-bg: #e4e7ec;
+  --u-btn-primary-fg: #111318;
+  --u-btn-primary-hover: #ffffff;
+  --u-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --u-shadow-hover: 0 10px 26px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Global Layout & Overflow Safety ---------- */
+html,
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.md-grid {
+  max-width: 66rem;
+}
+
+.md-main__inner,
+.md-content,
+.md-content__inner {
+  min-width: 0;
+}
+
+.md-content__inner {
+  padding-top: 0.75rem;
+  padding-bottom: 3rem;
+}
+
+.md-typeset p code,
+.md-typeset li code,
+.md-typeset td code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.md-typeset .highlight {
+  max-width: 100%;
+}
+
+/* ---------- Unified Soft Navbar & Tabs ---------- */
+.md-header {
+  background-color: var(--u-nav-bg);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-top: 2px solid var(--ub-crimson);
+  border-bottom: 1px solid var(--u-border);
+  box-shadow: none !important;
+  color: var(--md-primary-bg-color);
+}
+
+.md-header__button,
+.md-header__title,
+.md-source {
+  color: var(--md-primary-bg-color);
+}
+
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 0.85rem;
+}
+
+.md-header__button.md-logo svg {
+  fill: var(--ub-crimson);
+}
+
+.md-source__facts {
+  color: var(--u-muted);
+}
+
+/* Search Bar */
+.md-search__form {
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 8px;
+  height: 1.75rem;
+  box-shadow: var(--u-shadow);
+  transition: border-color 0.15s ease;
+}
+
+.md-search__form:hover {
+  background-color: var(--u-surface);
+  border-color: var(--u-border-strong);
+}
+
+.md-search__input {
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+}
+
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--u-muted);
+}
+
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: var(--u-surface);
+  color: var(--md-default-fg-color);
+}
+
+/* Tabs Bar */
+.md-tabs {
+  background-color: var(--u-nav-bg);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--u-border);
+  color: var(--md-primary-bg-color);
+}
+
+.md-tabs__link {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--u-muted);
+  opacity: 1;
+  transition: color 0.15s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  box-shadow: inset 0 -2px 0 var(--ub-crimson);
+}
+
+.md-nav--primary .md-nav__title[for="__drawer"] {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border-bottom: 1px solid var(--u-border);
+  font-weight: 600;
+}
+
+/* ---------- Sidebar & TOC ---------- */
+.md-nav__item--section > .md-nav__link {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-nav__link--active {
+  color: var(--md-accent-fg-color) !important;
+  font-weight: 600;
+}
+
+/* ---------- Calm, Breathable Typography ---------- */
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.72;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset a {
+  color: var(--u-link);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.14s ease;
+}
+
+.md-typeset a:hover {
+  color: var(--u-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.md-typeset h2 {
+  font-size: clamp(1.15rem, 2vw, 1.32rem);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  margin-top: 3rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h3 {
+  font-size: 0.95rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+  color: var(--md-default-fg-color);
+}
+
+.u-section-sub {
+  margin-top: -0.55rem !important;
+  margin-bottom: 1.25rem !important;
+  color: var(--u-muted);
+  font-size: 0.84rem;
+}
+
+.u-muted {
+  color: var(--u-muted);
+  font-size: 0.78rem;
+  margin-top: 0.15rem;
+}
+
+/* ---------- Clean Editorial Hero (Zero Pattern Noise) ---------- */
+.u-hero {
+  padding: 2rem 0 2.25rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--u-border);
+  background: none;
+}
+
+.u-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--u-muted);
+  margin-bottom: 0.85rem;
+}
+
+.u-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ub-crimson);
+  flex-shrink: 0;
+}
+
+.u-hero h1 {
+  font-size: clamp(1.85rem, 3.8vw, 2.5rem) !important;
+  font-weight: 760 !important;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin: 0 0 0.75rem !important;
+  color: var(--md-default-fg-color);
+}
+
+.u-hero .u-lead {
+  font-size: clamp(0.88rem, 1.4vw, 0.96rem);
+  line-height: 1.65;
+  color: var(--u-muted);
+  max-width: 40rem;
+  margin: 0 0 1.45rem;
+}
+
+.u-hero .u-lead strong {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.u-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* Buttons */
+.md-typeset a.u-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.md-typeset a.u-btn-primary {
+  background-color: var(--u-btn-primary-bg);
+  color: var(--u-btn-primary-fg) !important;
+  border: 1px solid transparent;
+  box-shadow: var(--u-shadow);
+}
+
+.md-typeset a.u-btn-primary:hover {
+  background-color: var(--u-btn-primary-hover);
+}
+
+.md-typeset a.u-btn-ghost {
+  background-color: var(--u-surface);
+  color: var(--md-default-fg-color) !important;
+  border: 1px solid var(--u-border);
+  box-shadow: var(--u-shadow);
+}
+
+.md-typeset a.u-btn-ghost:hover {
+  border-color: var(--u-border-strong);
+  box-shadow: var(--u-shadow-hover);
+}
+
+/* ---------- Soft Elevated Card Grids ---------- */
+.u-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 0.9rem 0 1.6rem;
+}
+
+.u-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.u-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.u-card,
+.u-row-card,
+.u-pub-card > * {
+  min-width: 0;
+}
+
+.u-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.3rem;
+  box-shadow: var(--u-shadow);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.u-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--u-border-strong);
+  box-shadow: var(--u-shadow-hover);
+}
+
+.u-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.u-card-title {
+  font-size: 0.9rem;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  color: var(--md-default-fg-color);
+}
+
+.u-card > p {
+  margin: 0 0 1.1rem;
+  color: var(--u-muted);
+  font-size: 0.81rem;
+  line-height: 1.6;
+}
+
+/* Clean footer links inside cards — no redundant divider line */
+.u-card-links {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.79rem;
+  font-weight: 550;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: center;
+}
+
+/* ---------- Compact Row Cards ---------- */
+.u-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  box-shadow: var(--u-shadow);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.u-row-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--u-border-strong);
+  box-shadow: var(--u-shadow-hover);
+}
+
+.u-row-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+
+/* ---------- Clean Key-Value List Inside Script Cards ---------- */
+.md-typeset ul.u-clean-list {
+  list-style: none;
+  margin: 0.45rem 0 0;
+  padding: 0;
+}
+
+.md-typeset ul.u-clean-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0.58rem 0;
+  border-top: 1px solid var(--u-border);
+  font-size: 0.81rem;
+}
+
+.md-typeset ul.u-clean-list li:first-child {
+  border-top: none;
+  padding-top: 0.2rem;
+}
+
+.md-typeset ul.u-clean-list li:last-child {
+  padding-bottom: 0;
+}
+
+/* ---------- Borderless Soft Badges & Clean Pills ---------- */
+.u-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--u-badge-bg);
+  color: var(--u-badge-fg);
+  white-space: nowrap;
+}
+
+.md-typeset a.u-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.34rem 0.82rem;
+  border-radius: 8px;
+  background-color: var(--u-surface-subtle);
+  border: 1px solid transparent;
+  color: var(--md-default-fg-color) !important;
+  font-size: 0.76rem;
+  font-weight: 550;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.md-typeset a.u-pill:hover {
+  background-color: var(--u-surface);
+  border-color: var(--u-border-strong);
+}
+
+/* ---------- Publication Showcase ---------- */
+.u-pub-card {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  margin: 1rem 0 1.6rem;
+  box-shadow: var(--u-shadow);
+}
+
+.u-pub-media img {
+  width: 100%;
+  height: 11.5rem;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.u-pub-body h3 {
+  margin: 0.6rem 0 0.45rem !important;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.u-pub-body p {
+  margin: 0 0 1.05rem;
+  color: var(--u-muted);
+  font-size: 0.82rem;
+}
+
+.u-pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* ---------- Compact About & Contact Bar ---------- */
+.u-contact-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 14px;
+  padding: 1.35rem 1.45rem;
+  margin-top: 0.9rem;
+  box-shadow: var(--u-shadow);
+}
+
+.u-contact-bio p {
+  margin: 0;
+  color: var(--u-muted);
+  font-size: 0.83rem;
+}
+
+.u-contact-bio strong {
+  color: var(--md-default-fg-color);
+}
+
+.u-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Framed Images ---------- */
+.md-typeset .u-banner,
+.md-typeset .u-media-frame {
+  width: 100%;
+  height: auto;
+  max-height: 17rem;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--u-border);
+  box-shadow: var(--u-shadow);
+  display: block;
+  margin: 0.9rem 0 1.25rem;
+}
+
+.md-typeset .u-media-frame {
+  max-height: 22rem;
+  object-fit: contain;
+  background-color: var(--u-surface);
+  padding: 0.5rem;
+}
+
+/* ---------- Responsive Full-Width Tables (Elevated Card Container) ---------- */
+.md-typeset__scrollwrap {
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  background-color: var(--u-surface);
+  box-shadow: var(--u-shadow);
+}
+
+.md-typeset__table {
+  display: block !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.81rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--u-surface-subtle);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--u-muted);
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--u-border);
+  white-space: nowrap;
+}
+
+.md-typeset table:not([class]) td {
+  padding: 0.72rem 1rem;
+  border-top: 1px solid var(--u-border);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--u-surface-subtle);
+}
+
+/* ---------- Calm Admonitions & Collapsible Details ---------- */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--u-border) !important;
+  border-left: 3px solid var(--ub-crimson) !important;
+  border-radius: 10px;
+  background-color: var(--u-surface);
+  box-shadow: var(--u-shadow);
+  font-size: 0.82rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  font-weight: 600;
+}
+
+/* ---------- Code Blocks ---------- */
+.md-typeset pre > code {
+  border-radius: 10px;
+  border: 1px solid var(--u-border);
+}
+
+/* ---------- Footer ---------- */
+.md-footer {
+  border-top: 1px solid var(--u-border);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media screen and (max-width: 960px) {
+  .u-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .u-pub-card {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .u-pub-media img {
+    height: auto;
+    max-height: 15rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .u-hero {
+    padding: 1.25rem 0 1.45rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .md-typeset a.u-btn {
+    flex: 1 1 auto;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .u-grid-2,
+  .u-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .u-card {
+    padding: 1.05rem 1.1rem;
+  }
+
+  .u-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.95rem 1.1rem;
+  }
+
+  .u-row-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--u-border);
+  }
+
+  .u-pub-card,
+  .u-contact-bar {
+    padding: 1.1rem;
+  }
+
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   Visual Upgrades — Split Hero, Vector Icon Tiles, Window Frames & OS Headers
+   ========================================================================== */
+
+/* ---------- Split Hero with Visual Card ---------- */
+.u-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2.2rem 0 2.4rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--u-border);
+}
+
+.u-hero-copy {
+  min-width: 0;
+}
+
+.u-hero-copy h1 {
+  font-size: clamp(1.9rem, 3.8vw, 2.6rem) !important;
+  font-weight: 760 !important;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 0 0 0.75rem !important;
+  color: var(--md-default-fg-color);
+}
+
+.u-hero-copy .u-lead {
+  font-size: clamp(0.88rem, 1.4vw, 0.96rem);
+  line-height: 1.65;
+  color: var(--u-muted);
+  max-width: 36rem;
+  margin: 0 0 1.4rem;
+}
+
+.u-hero-copy .u-lead strong {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+/* ---------- Sleek Window Frame (Hero Graphic & Shell Screenshot) ---------- */
+.u-window {
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--u-shadow-hover);
+  min-width: 0;
+}
+
+.u-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--u-surface-subtle);
+  border-bottom: 1px solid var(--u-border);
+  font-family: var(--md-code-font-family);
+  font-size: 0.7rem;
+  color: var(--u-muted);
+}
+
+.u-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.u-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: var(--u-border-strong);
+}
+
+.u-dots i:first-child { background-color: #ef4444; opacity: 0.75; }
+.u-dots i:nth-child(2) { background-color: #f59e0b; opacity: 0.75; }
+.u-dots i:nth-child(3) { background-color: #22c55e; opacity: 0.75; }
+
+.u-window-body {
+  padding: 1rem 1.15rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.74rem;
+  line-height: 1.75;
+  color: var(--u-muted);
+}
+
+.u-window-body .u-cmd {
+  color: var(--md-default-fg-color);
+  font-weight: 500;
+}
+
+.u-window-body .u-accent {
+  color: var(--md-accent-fg-color);
+}
+
+.u-window-body .u-ok {
+  color: #34d399;
+}
+
+.u-window-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Vector Icon Tiles ---------- */
+.u-icon-box {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--u-surface-subtle);
+  border: 1px solid var(--u-border);
+  color: var(--md-accent-fg-color);
+}
+
+.u-icon-box svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+}
+
+.u-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+/* ---------- Section Kickers & Dividers ---------- */
+.u-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--md-accent-fg-color);
+  margin: 3.2rem 0 0.2rem;
+}
+
+.u-kicker + h2 {
+  margin-top: 0.2rem !important;
+}
+
+/* ---------- Bento Feature Split (Scripts + Terminal Screenshot) ---------- */
+.u-split-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  align-items: stretch;
+  margin: 0.9rem 0 1.6rem;
+}
+
+.u-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* ---------- Compact Media Strip (Apps + YouTube) ---------- */
+.u-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* ---------- Inline SVG inside Pills & Buttons ---------- */
+.md-typeset a.u-pill svg,
+.md-typeset a.u-btn svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.42rem;
+  flex-shrink: 0;
+}
+
+/* ---------- OS Section Headers (WLAN Page) ---------- */
+.u-os-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 2.2rem 0 1rem;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  box-shadow: var(--u-shadow);
+}
+
+.u-os-bar h2 {
+  margin: 0 !important;
+  font-size: 1.1rem !important;
+  line-height: 1.25;
+}
+
+.u-os-bar .u-muted {
+  margin: 0.1rem 0 0;
+}
+
+/* ---------- Quick-Copy Config Key/Value List (WLAN Hero) ---------- */
+.u-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.u-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--u-border);
+  font-size: 0.73rem;
+}
+
+.u-kv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.u-kv-key {
+  color: var(--u-muted);
+}
+
+.u-kv-val {
+  color: var(--md-default-fg-color);
+  font-weight: 550;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* ---------- Responsive Overrides ---------- */
+@media screen and (max-width: 960px) {
+  .u-hero-split,
+  .u-split-panel {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .u-hero-split {
+    padding: 1.25rem 0 1.6rem;
+  }
+
+  .u-kv-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .u-kv-val {
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   Production Hub — Color-Coded Tiles, Maintainer Bar & Multi-Column Footer
+   ========================================================================== */
+
+/* ---------- Semantic Color-Coded Icon Tiles ---------- */
+.u-ico-emerald {
+  color: #34d399;
+  background-color: rgba(52, 211, 153, 0.11);
+  border-color: rgba(52, 211, 153, 0.24);
+}
+.u-ico-blue {
+  color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.11);
+  border-color: rgba(96, 165, 250, 0.24);
+}
+.u-ico-violet {
+  color: #a78bfa;
+  background-color: rgba(167, 139, 250, 0.11);
+  border-color: rgba(167, 139, 250, 0.24);
+}
+.u-ico-amber {
+  color: #fbbf24;
+  background-color: rgba(251, 191, 36, 0.11);
+  border-color: rgba(251, 191, 36, 0.24);
+}
+.u-ico-crimson {
+  color: #fb7185;
+  background-color: rgba(251, 113, 133, 0.11);
+  border-color: rgba(251, 113, 133, 0.24);
+}
+
+[data-md-color-scheme="default"] .u-ico-emerald { color: #059669; }
+[data-md-color-scheme="default"] .u-ico-blue    { color: #2563eb; }
+[data-md-color-scheme="default"] .u-ico-violet  { color: #7c3aed; }
+[data-md-color-scheme="default"] .u-ico-amber   { color: #d97706; }
+[data-md-color-scheme="default"] .u-ico-crimson { color: #be123c; }
+
+/* ---------- Quickstart 4-Tile Strip (First-Semester Survival) ---------- */
+.u-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.9rem 0 1.8rem;
+}
+
+.md-typeset a.u-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.05rem 1.15rem;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  box-shadow: var(--u-shadow);
+  text-decoration: none !important;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  min-width: 0;
+}
+
+.md-typeset a.u-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--u-border-strong);
+  box-shadow: var(--u-shadow-hover);
+}
+
+.u-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.u-tile-arrow {
+  color: var(--u-muted);
+  transition: transform 0.16s ease, color 0.16s ease;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.md-typeset a.u-tile:hover .u-tile-arrow,
+.md-typeset a.u-hub-card:hover .u-tile-arrow {
+  transform: translateX(3px);
+  color: var(--md-default-fg-color);
+}
+
+.u-tile-title {
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.u-tile-desc {
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: var(--u-muted);
+}
+
+/* ---------- Clickable Bento Hub Cards (2x2 Archive Directory) ---------- */
+.md-typeset a.u-hub-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.3rem 1.35rem;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 14px;
+  box-shadow: var(--u-shadow);
+  text-decoration: none !important;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  min-width: 0;
+}
+
+.md-typeset a.u-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--u-border-strong);
+  box-shadow: var(--u-shadow-hover);
+}
+
+.u-hub-card .u-icon-box {
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 11px;
+}
+
+.u-hub-card .u-icon-box svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.u-hub-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.u-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.u-hub-meta {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ---------- Sleek Single-Row Maintainer Card (Replaces 10-Button Soup) ---------- */
+.u-author-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.45rem;
+  margin-top: 2.75rem;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 14px;
+  box-shadow: var(--u-shadow);
+}
+
+.u-author-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.u-avatar {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--ub-crimson) 0%, #6b0f24 100%);
+  color: #ffffff;
+  font-weight: 750;
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.u-author-text {
+  min-width: 0;
+}
+
+.u-author-name {
+  font-size: 0.92rem;
+  font-weight: 660;
+  color: var(--md-default-fg-color);
+  line-height: 1.3;
+}
+
+.u-author-role {
+  font-size: 0.79rem;
+  color: var(--u-muted);
+  margin-top: 0.15rem;
+  line-height: 1.45;
+}
+
+.u-author-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Production Multi-Column Footer ---------- */
+.u-footer {
+  background-color: var(--md-footer-bg-color);
+  color: var(--md-footer-fg-color);
+  padding: 3rem 0 1.75rem;
+  font-size: 0.78rem;
+}
+
+.u-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  padding: 0 1rem 2.25rem;
+}
+
+.u-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--md-default-fg-color);
+  margin-bottom: 0.65rem;
+}
+
+.u-footer-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--ub-crimson);
+  display: inline-block;
+}
+
+.u-footer-brand p {
+  margin: 0 0 1rem;
+  max-width: 19rem;
+  line-height: 1.6;
+  color: var(--u-muted);
+}
+
+.u-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.u-footer-socials a {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--u-surface);
+  border: 1px solid var(--u-border);
+  color: var(--u-muted);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.u-footer-socials a:hover {
+  color: var(--md-default-fg-color);
+  border-color: var(--u-border-strong);
+}
+
+.u-footer-socials svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.u-footer-col h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--md-default-fg-color);
+}
+
+.u-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.u-footer-col a {
+  color: var(--u-muted);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+.u-footer-col a:hover {
+  color: var(--md-default-fg-color);
+}
+
+.u-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1.25rem 1rem 0;
+  border-top: 1px solid var(--u-border);
+  font-size: 0.74rem;
+  color: var(--u-muted);
+}
+
+.u-footer-bottom a {
+  color: var(--u-muted);
+  text-decoration: none;
+}
+
+.u-footer-bottom a:hover {
+  color: var(--md-default-fg-color);
+}
+
+/* ---------- Responsive Rules for New Components ---------- */
+@media screen and (max-width: 960px) {
+  .u-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .u-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .u-author-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .u-quick-grid,
+  .u-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .u-author-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .u-author-actions a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Responsive Grid & Overflow Fixes (Desktop Sub-Pages + Mobile)
+   ========================================================================== */
+
+/* Container-aware grids (auto-adjusts for sidebars AND mobile) */
+.u-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+
+.u-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.u-quick-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+}
+
+/* Prevent badges & flex headers from punching out of cards */
+.u-card-top,
+.u-row-card {
+  flex-wrap: wrap;
+}
+
+.u-badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u-card,
+.u-tile,
+.u-hub-card,
+.u-row-card {
+  overflow-wrap: break-word;
+}
+
+/* Keep row-card right side cleanly aligned if it wraps */
+.u-row-left {
+  flex: 1 1 220px;
+}
+
+/* Override older fixed breakpoint rules so auto-fit stays in control */
+@media screen and (max-width: 960px) {
+  .u-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .u-grid-2,
+  .u-grid-3,
+  .u-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
