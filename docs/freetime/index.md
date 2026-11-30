@@ -1,7 +1,7 @@
 <div class="u-hero">
   <span class="u-eyebrow">Beyond Lectures · Open Source</span>
   <h1>Scripts, Tools &amp; Side Projects</h1>
-  <p class="u-lead">PowerShell, Batch, and Python utilities written alongside my studies, plus standalone apps and channels.</p>
+  <p class="u-lead">PowerShell, Batch, and Python utilities written alongside my studies (viewable directly below), plus standalone projects and YouTube channels.</p>
 </div>
 
 ## University & CLI Scripts
@@ -27,14 +27,100 @@
       <span class="u-badge">Python</span>
     </div>
     <ul class="u-clean-list">
+      <li><span>Python Bubble Sort</span><a href="https://github.com/leolion3/University_Stuff/blob/master/Etc%20in%20der%20Freizeit/Python/Algorithms/BubbleSort.py" target="_blank" rel="noopener">GitHub</a></li>
       <li><span>Chatroom (TCP Sockets)</span><a href="https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/Chatroom" target="_blank" rel="noopener">GitHub</a></li>
       <li><span>Network Tool &amp; Port Checker</span><span><a href="https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/Network%20Tool" target="_blank" rel="noopener">NetTool</a> · <a href="https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/PortChecker" target="_blank" rel="noopener">PortChecker</a></span></li>
       <li><span>RGB-YCbCr-DCT Converter (MI-1)</span><a href="https://github.com/leolion3/University_Stuff/tree/master/Etc%20in%20der%20Freizeit/Python/RGB-DCT-Q" target="_blank" rel="noopener">GitHub</a></li>
-      <li><span>UniMensa Food Notifier</span><a href="https://github.com/leolion3/Portfolio/tree/master/Python/UniMensa" target="_blank" rel="noopener">GitHub</a></li>
-      <li><span>StudIP REST API &amp; Git SSH Gen</span><span><a href="https://github.com/leolion3/Portfolio/tree/master/Python/StudIP_REST_API" target="_blank" rel="noopener">StudIP</a> · <a href="https://github.com/leolion3/Portfolio/tree/master/Python/GitConfigGenerator" target="_blank" rel="noopener">SSH Gen</a></span></li>
+      <li><span>UniMensa &amp; StudIP REST API</span><span><a href="https://github.com/leolion3/Portfolio/tree/master/Python/UniMensa" target="_blank" rel="noopener">UniMensa</a> · <a href="https://github.com/leolion3/Portfolio/tree/master/Python/StudIP_REST_API" target="_blank" rel="noopener">StudIP</a></span></li>
     </ul>
   </div>
 </div>
+
+### Inline Source Code & Guides
+
+??? example "Chatroom (TCP Sockets) — Python"
+
+    === "readme.txt"
+
+        ```text
+        --8<-- "Etc in der Freizeit/Python/Chatroom/readme.txt"
+        ```
+
+    === "Chatroom.py"
+
+        ```python
+        --8<-- "Etc in der Freizeit/Python/Chatroom/Chatroom.py"
+        ```
+
+??? example "Network Tool — Python (`tool.py`)"
+
+    ```python
+    --8<-- "Etc in der Freizeit/Python/Network Tool/tool.py"
+    ```
+
+??? example "Open-Port Checker — Python (`PortChecker.py`)"
+
+    ```python
+    --8<-- "Etc in der Freizeit/Python/PortChecker/PortChecker.py"
+    ```
+
+??? example "RGB-YCbCr-DCT Converter (MI-1) — Python (`rgb.py`)"
+
+    ```python
+    --8<-- "Etc in der Freizeit/Python/RGB-DCT-Q/rgb.py"
+    ```
+
+??? example "Bubble Sort — Python (`BubbleSort.py`)"
+
+    ```python
+    --8<-- "Etc in der Freizeit/Python/Algorithms/BubbleSort.py"
+    ```
+
+??? example "Bubble Sort — PowerShell (`BubbleSort.ps1`)"
+
+    ```powershell
+    --8<-- "Etc in der Freizeit/Powershell/Algorithms/BubbleSort/BubbleSort.ps1"
+    ```
+
+??? example "BATCH Introduction (`1. Basics.bat`)"
+
+    ```bat
+    --8<-- "Etc in der Freizeit/Spass mit SHELL/1. Basics.bat"
+    ```
+
+??? example "Password-Protected Self-Defending USB — Batch"
+
+    === "readme.txt"
+
+        ```text
+        --8<-- "Etc in der Freizeit/Spass mit SHELL/2. Password-Protected Self-Defending USB/readme.txt"
+        ```
+
+    === "DATA.bat"
+
+        ```bat
+        --8<-- "Etc in der Freizeit/Spass mit SHELL/2. Password-Protected Self-Defending USB/DATA.bat"
+        ```
+
+    === "Usb.bat"
+
+        ```bat
+        --8<-- "Etc in der Freizeit/Spass mit SHELL/2. Password-Protected Self-Defending USB/Usb.bat"
+        ```
+
+??? warning "3-Line PC Crasher — Batch (Educational Only)"
+
+    === "readme.txt"
+
+        ```text
+        --8<-- "Etc in der Freizeit/Spass mit SHELL/3. PC CRASHER/readme.txt"
+        ```
+
+    === "run.bat"
+
+        ```bat
+        --8<-- "Etc in der Freizeit/Spass mit SHELL/3. PC CRASHER/run.bat"
+        ```
 
 ## Featured Projects Outside Campus
 

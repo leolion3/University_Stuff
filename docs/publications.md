@@ -21,7 +21,7 @@
   </div>
 </div>
 
-<div class="u-grid u-grid-3">
+<div class="u-grid u-grid-2">
   <div class="u-card">
     <div class="u-card-top">
       <span class="u-icon-box u-ico-blue" aria-hidden="true">
@@ -30,10 +30,10 @@
       <span class="u-badge">Master Thesis</span>
     </div>
     <div class="u-card-title">Nobody Nose — Neonatal Olfactory ML</div>
-    <p>Nanotube olfactory sensor evaluation with live ML smell classification and the SmellInspector Companion suite.</p>
+    <p>Nanotube olfactory sensor evaluation with live ML smell classification and the SmellInspector Companion microservice suite.</p>
     <div class="u-card-links">
-      <a href="../Publications/MA_leonard_haddad.pdf" target="_blank" rel="noopener">Read PDF</a> ·
-      <a href="https://github.com/leolion3/SmartNanoTubes-SmellInspector-Companion" target="_blank" rel="noopener">GitHub</a>
+      <a href="../Publications/MA_leonard_haddad.pdf" target="_blank" rel="noopener">Read Thesis (PDF)</a> ·
+      <a href="https://github.com/leolion3/SmartNanoTubes-SmellInspector-Companion" target="_blank" rel="noopener">Companion Repo</a>
     </div>
   </div>
 
@@ -42,7 +42,7 @@
       <span class="u-icon-box u-ico-emerald" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 .01-1.8l-3.13-5.41"/><path d="M14 16.5 11 19l3 2.5"/><path d="m8.293 13.596 1.094-4.09-4.09-1.093"/><path d="m14.883 5.512-1.883-3.26a1.8 1.8 0 0 0-3.118 0L7.196 6.9"/></svg>
       </span>
-      <span class="u-badge">AI &amp; IoT</span>
+      <span class="u-badge">AI &amp; IoT Paper</span>
     </div>
     <div class="u-card-title">Trash Separation Using AI</div>
     <p>Large-scale robot-arm waste separation architecture combining computer vision and IoT sensors.</p>
@@ -50,18 +50,21 @@
       <a href="../Publications/trash-separation.pdf" target="_blank" rel="noopener">Read Paper (PDF) →</a>
     </div>
   </div>
+</div>
 
-  <div class="u-card">
-    <div class="u-card-top">
-      <span class="u-icon-box u-ico-amber" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </span>
-      <span class="u-badge">IuG Seminar</span>
-    </div>
-    <div class="u-card-title">Cyberbullying Analysis</div>
-    <p>Academic analysis of root causes, patterns, and prevention strategies in digital spaces.</p>
-    <div class="u-card-links">
-      <a href="../Publications/IuG.pdf" target="_blank" rel="noopener">Read Paper (PDF) →</a>
+<div class="u-pub-card">
+  <div class="u-pub-media">
+    <img alt="Cyberbullying Analysis" src="../Publications/data/cyberbullying.png" />
+  </div>
+  <div class="u-pub-body">
+    <span class="u-badge">IuG Seminar Paper</span>
+    <h3>Cyberbullying Analysis</h3>
+    <p>An academic analysis examining the root causes, behavioral patterns, and technical and social prevention strategies for cyberbullying in digital spaces.</p>
+    <div class="u-pub-links">
+      <a class="u-pill" href="../Publications/IuG.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Read Paper (PDF)
+      </a>
     </div>
   </div>
 </div>
